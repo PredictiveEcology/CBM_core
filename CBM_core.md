@@ -36,17 +36,91 @@ In [CBM_core](https://github.com/PredictiveEcology/CBM_core.git), the approach d
 
 ## Inputs
 
-| Name              | Class      | Description                                                  | Source          |
-|-----------------|-----------------|-----------------------|-----------------|
-| standDT | Data table | Table of stand attributes. Stands can have 1 or more cohorts | CBM_dataPrep |
-| cohortDT | Data table | Table of cohort attributes | CBM_dataPrep |
-| masterRaster      | SpatRaster | Raster of study area | User provided, for SK: [Google Drive](https://drive.google.com/file/d/1zUyFH8k6Ef4c_GiWMInKbwAl6m6gvLJW)                                                             |
-| gcMeta | Data table | Growth curve metadata | CBM_dataPrep |
-| growth_increments | Data table | growth increment matrix | CBM_vol2biomass |
-| disturbanceEvents | Data table | Table with disturbance events for each simulation year | CBM_dataPrep |
-| disturbanceMeta | Data table | Table defining disturbance event types | CBM_dataPrep_SK |
-| pooldef           | Character  | Vector of pools                                              | CBM_defaults    |
-| spinupSQL         | Data table | Parameters for CBM_core spinup event                         | CBM_defaults    |
+<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
+<caption>List of module input objects and their description.</caption>
+ <thead>
+  <tr>
+   <th style="text-align:left;"> Name </th>
+   <th style="text-align:left;"> Class </th>
+   <th style="text-align:left;"> Description </th>
+   <th style="text-align:left;"> Source </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> standDT </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Table of stand attributes. Stands can have 1 or more cohorts. This can be provided as a 1-row table without `pixelIndex` if all attributes are the same for all cohorts. </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> cohortDT </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Table of cohort attributes. Must contain one or more additional classifier columns. </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> gcMeta </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Growth curve metadata </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> gcIncrements </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Growth curve increments </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> disturbanceEvents </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Table with disturbance events for each simulation year. Events types are defined in the 'disturbanceMeta' table. The module is indifferent to whether all events are provided as a single initial input or if they are created by another module during the simulation. </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> disturbanceMeta </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Table defining the disturbance event types. This associates CBM-CFS3 disturbances with the event IDs in the 'disturbanceEvents' table. </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> masterRaster </td>
+   <td style="text-align:left;"> raster </td>
+   <td style="text-align:left;"> Optional. Raster template for mapping results </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> cbm_defaults_db </td>
+   <td style="text-align:left;"> character </td>
+   <td style="text-align:left;"> Optional. Path to CBM defaults SQLite database </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> cbm_exn_dir </td>
+   <td style="text-align:left;"> character </td>
+   <td style="text-align:left;"> Optional. Path to CBM-EXN parameters directory </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+</tbody>
+</table>
 
 ## Module functioning
 

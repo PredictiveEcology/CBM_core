@@ -10,6 +10,7 @@ editor_options:
 ---
 ```{r setup, include = FALSE}
 moduleName <- "CBM_core"
+options(knitr.kable.NA = '')
 ```
 # CBM_core
 
@@ -40,17 +41,18 @@ In [CBM_core](https://github.com/PredictiveEcology/CBM_core.git), the approach d
 
 ## Inputs
 
-| Name              | Class      | Description                                                  | Source          |
-|-----------------|-----------------|-----------------------|-----------------|
-| standDT | Data table | Table of stand attributes. Stands can have 1 or more cohorts | CBM_dataPrep |
-| cohortDT | Data table | Table of cohort attributes | CBM_dataPrep |
-| masterRaster      | SpatRaster | Raster of study area | User provided, for SK: [Google Drive](https://drive.google.com/file/d/1zUyFH8k6Ef4c_GiWMInKbwAl6m6gvLJW)                                                             |
-| gcMeta | Data table | Growth curve metadata | CBM_dataPrep |
-| growth_increments | Data table | growth increment matrix | CBM_vol2biomass |
-| disturbanceEvents | Data table | Table with disturbance events for each simulation year | CBM_dataPrep |
-| disturbanceMeta | Data table | Table defining disturbance event types | CBM_dataPrep_SK |
-| pooldef           | Character  | Vector of pools                                              | CBM_defaults    |
-| spinupSQL         | Data table | Parameters for CBM_core spinup event                         | CBM_defaults    |
+```{r inputs, echo = FALSE, eval = TRUE, message = FALSE, warning = FALSE}
+df_inputs <- SpaDES.core::moduleInputs(moduleName, "..")
+data.table::as.data.table(df_inputs)[, .(
+  Name        = objectName,
+  Class       = sapply(strsplit(objectClass, "\\|"), knitr::combine_words, and = " or "),
+  Description = desc,
+  Source      = sapply(sourceURL, function(x) ifelse(is.na(x), x, "link"))
+)] |>
+  knitr::kable(caption = "List of module input objects and their description.") |>
+  kableExtra::column_spec(4, link = df_inputs$sourceURL) |>
+  kableExtra::kable_styling(latex_options = "scale_down", full_width = TRUE)
+```
 
 ## Module functioning
 
