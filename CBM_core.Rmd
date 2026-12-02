@@ -2,7 +2,7 @@
 title: "CBM Spades Manual"
 subtitle: "`r paste('v.', Sys.getenv('SpadesCBM_MAN_VERSION'))`"
 author: "Céline Boisvenue"
-date: "26 June 2024"
+date: "Last updated: `r Sys.Date()`"
 output:
   html_document:
     keep_md: yes
