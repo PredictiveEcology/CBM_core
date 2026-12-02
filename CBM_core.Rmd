@@ -1,7 +1,6 @@
 ---
 title: "CBM Spades Manual"
 subtitle: "v.`r SpaDES.core::moduleMetadata(module = 'CBM_core', path = '..')$version`"
-author: "Céline Boisvenue"
 date: "Last updated: `r Sys.Date()`"
 output:
   html_document:
@@ -9,14 +8,22 @@ output:
 editor_options:
   chunk_output_type: console
 ---
-```{r setup-CBM_core, include = FALSE}
+```{r setup, include = FALSE}
+moduleName <- "CBM_core"
 ```
-
 # CBM_core
 
 :::{.rmdimportant}
 This documentation is a work in progress. Potential discrepancies and omissions may exist for the time being. If you find any, please contact us [here](https://github.com/PredictiveEcology/CBM_core/issues).
 :::
+
+### Authors
+
+```{r authors, results = 'asis', echo = FALSE}
+paste("-", as.character(SpaDES.core::moduleMetadata(module = moduleName, path = "..")$authors)) |>
+  paste(collapse = "\n") |> 
+  cat()
+```
 
 ## Overview
 

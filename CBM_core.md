@@ -1,7 +1,6 @@
 ---
 title: "CBM Spades Manual"
 subtitle: "v.1.0.0.9001"
-author: "Céline Boisvenue"
 date: "Last updated: 2026-12-02"
 output:
   html_document:
@@ -10,12 +9,17 @@ editor_options:
   chunk_output_type: console
 ---
 
-
 # CBM_core
 
 :::{.rmdimportant}
 This documentation is a work in progress. Potential discrepancies and omissions may exist for the time being. If you find any, please contact us [here](https://github.com/PredictiveEcology/CBM_core/issues).
 :::
+
+### Authors
+
+- Céline Boisvenue <celine.boisvenue@nrcan-rncan.gc.ca> [aut, cre]
+- Camille Giuliano <camsgiu@gmail.com> [ctb]
+- Susan Murray <murray.e.susan@gmail.com> [ctb]
 
 ## Overview
 
