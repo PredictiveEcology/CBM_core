@@ -1,5 +1,5 @@
 ---
-title: "CBM Spades Manual"
+title: "CBM_core"
 subtitle: "v.`r SpaDES.core::moduleMetadata(module = 'CBM_core', path = '..')$version`"
 date: "Last updated: `r Sys.Date()`"
 output:
