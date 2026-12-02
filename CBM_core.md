@@ -1,5 +1,5 @@
 ---
-title: "CBM Spades Manual"
+title: "CBM_core"
 subtitle: "v.1.0.0.9001"
 date: "Last updated: 2026-12-02"
 output:
