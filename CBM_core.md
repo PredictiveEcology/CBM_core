@@ -122,6 +122,107 @@ In [CBM_core](https://github.com/PredictiveEcology/CBM_core.git), the approach d
 </tbody>
 </table>
 
+### Parameters
+
+<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
+<caption>List of module parameters and their description.</caption>
+ <thead>
+  <tr>
+   <th style="text-align:left;"> Name </th>
+   <th style="text-align:left;"> Class </th>
+   <th style="text-align:left;"> Default </th>
+   <th style="text-align:left;"> Range </th>
+   <th style="text-align:left;"> Description </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> default_delay_spinup </td>
+   <td style="text-align:left;"> integer </td>
+   <td style="text-align:left;"> 0 </td>
+   <td style="text-align:left;"> 0 </td>
+   <td style="text-align:left;"> The default spinup delay. This can instead be set for each cohort with the cohortDT 'delaySpinup' column. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> default_delay_regen </td>
+   <td style="text-align:left;"> integer </td>
+   <td style="text-align:left;"> 0 </td>
+   <td style="text-align:left;"> 0 </td>
+   <td style="text-align:left;"> The default regeneration delay post disturbance. This can instead be set for each cohort with the cohortDT 'delayRegen' column. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> default_historical_disturbance_type </td>
+   <td style="text-align:left;"> integer </td>
+   <td style="text-align:left;"> 1 </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> The default historical disturbance type ID. Examples: 1 = wildfire; 2 = clearcut. This can instead be set for each stand with the cohortDT 'historical_disturbance_type' column. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> default_last_pass_disturbance_type </td>
+   <td style="text-align:left;"> numeric </td>
+   <td style="text-align:left;"> 1 </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> The default last pass disturbance type ID. Examples: 1 = wildfire; 2 = clearcut. This can instead be set for each stand with the cohortDT 'last_pass_disturbance_type' column. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> emissionsProductsCols </td>
+   <td style="text-align:left;"> character </td>
+   <td style="text-align:left;"> CO2, CH4.... </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> A vector of columns to return for emissions and products </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> skipPrepareCBMvars </td>
+   <td style="text-align:left;"> logical </td>
+   <td style="text-align:left;"> FALSE </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Whether the inputs for the cbm annual events are prepared by another module.E.g., LandRCBM_split3pools. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> .saveInitial </td>
+   <td style="text-align:left;"> numeric </td>
+   <td style="text-align:left;"> 0 </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Simulation year when the first save event should occur </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> .saveInterval </td>
+   <td style="text-align:left;"> numeric </td>
+   <td style="text-align:left;"> 1 </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Time interval between save events </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> .saveSpinup </td>
+   <td style="text-align:left;"> logical </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Save spinup results </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> .saveAll </td>
+   <td style="text-align:left;"> logical </td>
+   <td style="text-align:left;"> FALSE </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Save all available data </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> .plots </td>
+   <td style="text-align:left;"> character </td>
+   <td style="text-align:left;"> png </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Used by the Plots function to set plot types </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> .useCache </td>
+   <td style="text-align:left;"> logical </td>
+   <td style="text-align:left;"> FALSE </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Cache module events. Must not include "init": a cached init would skip selecting the Python environment and resetting the output database. </td>
+  </tr>
+</tbody>
+</table>
+
 ## Module functioning
 
 ### Events

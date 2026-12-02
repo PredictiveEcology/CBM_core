@@ -54,6 +54,21 @@ data.table::as.data.table(df_inputs)[, .(
   kableExtra::kable_styling(latex_options = "scale_down", full_width = TRUE)
 ```
 
+### Parameters
+
+```{r params, echo = FALSE, eval = TRUE, message = FALSE, warning = FALSE}
+df_params <- SpaDES.core::moduleParams(moduleName, "..")
+data.table::as.data.table(df_params)[, .(
+  Name        = paramName,
+  Class       = paramClass,
+  Default     = default,
+  Range       = mapply(function(min, max) paste(na.omit(c(min, max)), collapse = " - "), min, max),
+  Description = paramDesc
+)] |>
+  knitr::kable(caption = "List of module parameters and their description.") |>
+  kableExtra::kable_styling(latex_options = "scale_down", full_width = TRUE)
+```
+
 ## Module functioning
 
 ### Events
