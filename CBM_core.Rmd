@@ -3,8 +3,10 @@ title: "CBM Spades Manual"
 subtitle: "`r paste('v.', Sys.getenv('SpadesCBM_MAN_VERSION'))`"
 author: "Céline Boisvenue"
 date: "26 June 2024"
-output: pdf_document
-editor_options: 
+output:
+  html_document:
+    keep_md: yes
+editor_options:
   chunk_output_type: console
 ---
 ```{r setup-CBM_core, include = FALSE}
