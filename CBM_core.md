@@ -379,6 +379,6 @@ Note that [CBM](https://predictiveecology.github.io/spadesCBM/lexicon.html#cbm-c
 
 - [CBM_defaults](https://github.com/PredictiveEcology/CBM_defaults)
 - [CBM_dataPrep](https://github.com/PredictiveEcology/CBM_dataPrep)
-- [CBM_dataPrep_SK](https://github.com/PredictiveEcology/CBM_dataPrep_SK.git)
+- [CBM_dataPrep_SK](https://github.com/PredictiveEcology/CBM_dataPrep_SK)
 - [CBM_vol2biomass](https://github.com/PredictiveEcology/CBM_vol2biomass)
 
