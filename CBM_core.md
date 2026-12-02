@@ -347,11 +347,33 @@ In our example, we specify in the [`globalSK.R`](https://github.com/PredictiveEc
 Note that [CBM](https://predictiveecology.github.io/spadesCBM/lexicon.html#cbm-cfs3-vs-spadescbm), like CBM-CFS3, does not simulate photosynthesis or autotrophic respiration. Therefore, [NPP](https://predictiveecology.github.io/spadesCBM/lexicon.html#net-primary-productivity-npp) is calculated as the sum of net growth (i.e., growth that results in positive increment) and growth that replaces material lost to biomass turnover during the year. In young, actively growing stands, a large proportion of [NPP](https://predictiveecology.github.io/spadesCBM/lexicon.html#net-primary-productivity-npp) results in positive growth increment while in older, mature stands, a larger proportion of [NPP](https://predictiveecology.github.io/spadesCBM/lexicon.html#net-primary-productivity-npp) is allocated to replacement of material lost to turnover. 
 
 
-| Name              | Class      | Description                                                     |
-|------------------|------------------|-------------------------------------|
-| cbm_vars          | List       | List of 4 data tables: parameters, pools, flux, and state       |
-| spadesCBMdb       | character  | Path to SpaDES CBM database directory containing simulation data |
-| emissionsProducts | matrix     | Total emissions and products for study area per simulation year |
+<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
+<caption>List of module output objects and their description.</caption>
+ <thead>
+  <tr>
+   <th style="text-align:left;"> Name </th>
+   <th style="text-align:left;"> Class </th>
+   <th style="text-align:left;"> Description </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> emissionsProducts </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Emissions and product totals for each simulation year. Choose which columns to return with the 'emissionsProductsCols' parameter. </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> spadesCBMdb </td>
+   <td style="text-align:left;"> character </td>
+   <td style="text-align:left;"> Path to SpaDES CBM database directory containing simulation data </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> cbm_vars </td>
+   <td style="text-align:left;"> list </td>
+   <td style="text-align:left;"> List of 5 data tables defining active cohorts in the current year: key, parameters, pools, flux, and state. This is created initially during the spinup and updated each year. </td>
+  </tr>
+</tbody>
+</table>
 
 ## Links to other modules
 
