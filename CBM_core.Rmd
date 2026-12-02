@@ -1,6 +1,6 @@
 ---
 title: "CBM Spades Manual"
-subtitle: "`r paste('v.', Sys.getenv('SpadesCBM_MAN_VERSION'))`"
+subtitle: "v.`r SpaDES.core::moduleMetadata(module = 'CBM_core', path = '..')$version`"
 author: "Céline Boisvenue"
 date: "Last updated: `r Sys.Date()`"
 output:

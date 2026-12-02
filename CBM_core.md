@@ -1,6 +1,6 @@
 ---
 title: "CBM Spades Manual"
-subtitle: "v. "
+subtitle: "v.1.0.0.9001"
 author: "Céline Boisvenue"
 date: "Last updated: 2026-12-02"
 output:
