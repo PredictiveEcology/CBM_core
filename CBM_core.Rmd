@@ -1,22 +1,30 @@
 ---
-title: "CBM Spades Manual"
-subtitle: "`r paste('v.', Sys.getenv('SpadesCBM_MAN_VERSION'))`"
-author: "Céline Boisvenue"
-date: "26 June 2024"
+title: "CBM_core"
+subtitle: "v.`r SpaDES.core::moduleMetadata(module = 'CBM_core', path = '..')$version`"
+date: "Last updated: `r Sys.Date()`"
 output:
   html_document:
     keep_md: yes
 editor_options:
   chunk_output_type: console
 ---
-```{r setup-CBM_core, include = FALSE}
+```{r setup, include = FALSE}
+moduleName <- "CBM_core"
+options(knitr.kable.NA = '')
 ```
-
 # CBM_core
 
 :::{.rmdimportant}
-This documentation is work in progress. Potential discrepancies and omissions may exist for the time being. If you find any, please contact us [here]("https://github.com/PredictiveEcology/CBM_core/issues").
+This documentation is a work in progress. Potential discrepancies and omissions may exist for the time being. If you find any, please contact us [here](https://github.com/PredictiveEcology/CBM_core/issues).
 :::
+
+### Authors
+
+```{r authors, results = 'asis', echo = FALSE}
+paste("-", as.character(SpaDES.core::moduleMetadata(module = moduleName, path = "..")$authors)) |>
+  paste(collapse = "\n") |> 
+  cat()
+```
 
 ## Overview
 
@@ -33,17 +41,33 @@ In [CBM_core](https://github.com/PredictiveEcology/CBM_core.git), the approach d
 
 ## Inputs
 
-| Name              | Class      | Description                                                  | Source          |
-|-----------------|-----------------|-----------------------|-----------------|
-| standDT | Data table | Table of stand attributes. Stands can have 1 or more cohorts | CBM_dataPrep |
-| cohortDT | Data table | Table of cohort attributes | CBM_dataPrep |
-| masterRaster      | SpatRaster | Raster of study area | User provided, for SK: [Google Drive](https://drive.google.com/file/d/1zUyFH8k6Ef4c_GiWMInKbwAl6m6gvLJW)                                                             |
-| gcMeta | Data table | Growth curve metadata | CBM_dataPrep |
-| growth_increments | Data table | growth increment matrix | CBM_vol2biomass |
-| disturbanceEvents | Data table | Table with disturbance events for each simulation year | CBM_dataPrep |
-| disturbanceMeta | Data table | Table defining disturbance event types | CBM_dataPrep_SK |
-| pooldef           | Character  | Vector of pools                                              | CBM_defaults    |
-| spinupSQL         | Data table | Parameters for CBM_core spinup event                         | CBM_defaults    |
+```{r inputs, echo = FALSE, eval = TRUE, message = FALSE, warning = FALSE}
+df_inputs <- SpaDES.core::moduleInputs(moduleName, "..")
+data.table::as.data.table(df_inputs)[, .(
+  Name        = objectName,
+  Class       = sapply(strsplit(objectClass, "\\|"), knitr::combine_words, and = " or "),
+  Description = desc,
+  Source      = sapply(sourceURL, function(x) ifelse(is.na(x), x, "link"))
+)] |>
+  knitr::kable(caption = "List of module input objects and their description.") |>
+  kableExtra::column_spec(4, link = df_inputs$sourceURL) |>
+  kableExtra::kable_styling(latex_options = "scale_down", full_width = TRUE)
+```
+
+### Parameters
+
+```{r params, echo = FALSE, eval = TRUE, message = FALSE, warning = FALSE}
+df_params <- SpaDES.core::moduleParams(moduleName, "..")
+data.table::as.data.table(df_params)[, .(
+  Name        = paramName,
+  Class       = paramClass,
+  Default     = default,
+  Range       = mapply(function(min, max) paste(na.omit(c(min, max)), collapse = " - "), min, max),
+  Description = paramDesc
+)] |>
+  knitr::kable(caption = "List of module parameters and their description.") |>
+  kableExtra::kable_styling(latex_options = "scale_down", full_width = TRUE)
+```
 
 ## Module functioning
 
@@ -169,16 +193,21 @@ In our example, we specify in the [`globalSK.R`](https://github.com/PredictiveEc
 Note that [CBM](https://predictiveecology.github.io/spadesCBM/lexicon.html#cbm-cfs3-vs-spadescbm), like CBM-CFS3, does not simulate photosynthesis or autotrophic respiration. Therefore, [NPP](https://predictiveecology.github.io/spadesCBM/lexicon.html#net-primary-productivity-npp) is calculated as the sum of net growth (i.e., growth that results in positive increment) and growth that replaces material lost to biomass turnover during the year. In young, actively growing stands, a large proportion of [NPP](https://predictiveecology.github.io/spadesCBM/lexicon.html#net-primary-productivity-npp) results in positive growth increment while in older, mature stands, a larger proportion of [NPP](https://predictiveecology.github.io/spadesCBM/lexicon.html#net-primary-productivity-npp) is allocated to replacement of material lost to turnover. 
 
 
-| Name              | Class      | Description                                                     |
-|------------------|------------------|-------------------------------------|
-| cbm_vars          | List       | List of 4 data tables: parameters, pools, flux, and state       |
-| spadesCBMdb       | character  | Path to SpaDES CBM database directory containing simulation data |
-| emissionsProducts | matrix     | Total emissions and products for study area per simulation year |
+```{r outputs, echo = FALSE, eval = TRUE, message = FALSE, warning = FALSE}
+df_outputs <- SpaDES.core::moduleOutputs(moduleName, "..")
+data.table::as.data.table(df_outputs)[, .(
+  Name        = objectName,
+  Class       = sapply(strsplit(objectClass, "\\|"), knitr::combine_words, and = " or "),
+  Description = desc
+)] |>
+  knitr::kable(caption = "List of module output objects and their description.") |>
+  kableExtra::kable_styling(latex_options = "scale_down", full_width = TRUE)
+```
 
 ## Links to other modules
 
 - [CBM_defaults](https://github.com/PredictiveEcology/CBM_defaults)
 - [CBM_dataPrep](https://github.com/PredictiveEcology/CBM_dataPrep)
-- [CBM_dataPrep_SK](https://github.com/PredictiveEcology/CBM_dataPrep_SK.git)
+- [CBM_dataPrep_SK](https://github.com/PredictiveEcology/CBM_dataPrep_SK)
 - [CBM_vol2biomass](https://github.com/PredictiveEcology/CBM_vol2biomass)
 
