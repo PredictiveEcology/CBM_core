@@ -1,7 +1,8 @@
 ---
-title: "CBM_core"
-subtitle: "v.1.0.0.9001"
-date: "Last updated: 2026-12-02"
+title: "CBM Spades Manual"
+subtitle: "v. "
+author: "Céline Boisvenue"
+date: "26 June 2024"
 output:
   html_document:
     keep_md: yes
@@ -9,17 +10,12 @@ editor_options:
   chunk_output_type: console
 ---
 
+
 # CBM_core
 
 :::{.rmdimportant}
-This documentation is a work in progress. Potential discrepancies and omissions may exist for the time being. If you find any, please contact us [here](https://github.com/PredictiveEcology/CBM_core/issues).
+This documentation is work in progress. Potential discrepancies and omissions may exist for the time being. If you find any, please contact us [here]("https://github.com/PredictiveEcology/CBM_core/issues").
 :::
-
-### Authors
-
-- Céline Boisvenue <celine.boisvenue@nrcan-rncan.gc.ca> [aut, cre]
-- Camille Giuliano <camsgiu@gmail.com> [ctb]
-- Susan Murray <murray.e.susan@gmail.com> [ctb]
 
 ## Overview
 
@@ -36,192 +32,17 @@ In [CBM_core](https://github.com/PredictiveEcology/CBM_core.git), the approach d
 
 ## Inputs
 
-<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
-<caption>List of module input objects and their description.</caption>
- <thead>
-  <tr>
-   <th style="text-align:left;"> Name </th>
-   <th style="text-align:left;"> Class </th>
-   <th style="text-align:left;"> Description </th>
-   <th style="text-align:left;"> Source </th>
-  </tr>
- </thead>
-<tbody>
-  <tr>
-   <td style="text-align:left;"> standDT </td>
-   <td style="text-align:left;"> data.table </td>
-   <td style="text-align:left;"> Table of stand attributes. Stands can have 1 or more cohorts. This can be provided as a 1-row table without `pixelIndex` if all attributes are the same for all cohorts. </td>
-   <td style="text-align:left;">
-<a href="NA">  </a>
-</td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> cohortDT </td>
-   <td style="text-align:left;"> data.table </td>
-   <td style="text-align:left;"> Table of cohort attributes. Must contain one or more additional classifier columns. </td>
-   <td style="text-align:left;">
-<a href="NA">  </a>
-</td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> gcMeta </td>
-   <td style="text-align:left;"> data.table </td>
-   <td style="text-align:left;"> Growth curve metadata </td>
-   <td style="text-align:left;">
-<a href="NA">  </a>
-</td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> gcIncrements </td>
-   <td style="text-align:left;"> data.table </td>
-   <td style="text-align:left;"> Growth curve increments </td>
-   <td style="text-align:left;">
-<a href="NA">  </a>
-</td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> disturbanceEvents </td>
-   <td style="text-align:left;"> data.table </td>
-   <td style="text-align:left;"> Table with disturbance events for each simulation year. Events types are defined in the 'disturbanceMeta' table. The module is indifferent to whether all events are provided as a single initial input or if they are created by another module during the simulation. </td>
-   <td style="text-align:left;">
-<a href="NA">  </a>
-</td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> disturbanceMeta </td>
-   <td style="text-align:left;"> data.table </td>
-   <td style="text-align:left;"> Table defining the disturbance event types. This associates CBM-CFS3 disturbances with the event IDs in the 'disturbanceEvents' table. </td>
-   <td style="text-align:left;">
-<a href="NA">  </a>
-</td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> masterRaster </td>
-   <td style="text-align:left;"> raster </td>
-   <td style="text-align:left;"> Optional. Raster template for mapping results </td>
-   <td style="text-align:left;">
-<a href="NA">  </a>
-</td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> cbm_defaults_db </td>
-   <td style="text-align:left;"> character </td>
-   <td style="text-align:left;"> Optional. Path to CBM defaults SQLite database </td>
-   <td style="text-align:left;">
-<a href="NA">  </a>
-</td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> cbm_exn_dir </td>
-   <td style="text-align:left;"> character </td>
-   <td style="text-align:left;"> Optional. Path to CBM-EXN parameters directory </td>
-   <td style="text-align:left;">
-<a href="NA">  </a>
-</td>
-  </tr>
-</tbody>
-</table>
-
-### Parameters
-
-<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
-<caption>List of module parameters and their description.</caption>
- <thead>
-  <tr>
-   <th style="text-align:left;"> Name </th>
-   <th style="text-align:left;"> Class </th>
-   <th style="text-align:left;"> Default </th>
-   <th style="text-align:left;"> Range </th>
-   <th style="text-align:left;"> Description </th>
-  </tr>
- </thead>
-<tbody>
-  <tr>
-   <td style="text-align:left;"> default_delay_spinup </td>
-   <td style="text-align:left;"> integer </td>
-   <td style="text-align:left;"> 0 </td>
-   <td style="text-align:left;"> 0 </td>
-   <td style="text-align:left;"> The default spinup delay. This can instead be set for each cohort with the cohortDT 'delaySpinup' column. </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> default_delay_regen </td>
-   <td style="text-align:left;"> integer </td>
-   <td style="text-align:left;"> 0 </td>
-   <td style="text-align:left;"> 0 </td>
-   <td style="text-align:left;"> The default regeneration delay post disturbance. This can instead be set for each cohort with the cohortDT 'delayRegen' column. </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> default_historical_disturbance_type </td>
-   <td style="text-align:left;"> integer </td>
-   <td style="text-align:left;"> 1 </td>
-   <td style="text-align:left;">  </td>
-   <td style="text-align:left;"> The default historical disturbance type ID. Examples: 1 = wildfire; 2 = clearcut. This can instead be set for each stand with the cohortDT 'historical_disturbance_type' column. </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> default_last_pass_disturbance_type </td>
-   <td style="text-align:left;"> numeric </td>
-   <td style="text-align:left;"> 1 </td>
-   <td style="text-align:left;">  </td>
-   <td style="text-align:left;"> The default last pass disturbance type ID. Examples: 1 = wildfire; 2 = clearcut. This can instead be set for each stand with the cohortDT 'last_pass_disturbance_type' column. </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> emissionsProductsCols </td>
-   <td style="text-align:left;"> character </td>
-   <td style="text-align:left;"> CO2, CH4.... </td>
-   <td style="text-align:left;">  </td>
-   <td style="text-align:left;"> A vector of columns to return for emissions and products </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> skipPrepareCBMvars </td>
-   <td style="text-align:left;"> logical </td>
-   <td style="text-align:left;"> FALSE </td>
-   <td style="text-align:left;">  </td>
-   <td style="text-align:left;"> Whether the inputs for the cbm annual events are prepared by another module.E.g., LandRCBM_split3pools. </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> .saveInitial </td>
-   <td style="text-align:left;"> numeric </td>
-   <td style="text-align:left;"> 0 </td>
-   <td style="text-align:left;">  </td>
-   <td style="text-align:left;"> Simulation year when the first save event should occur </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> .saveInterval </td>
-   <td style="text-align:left;"> numeric </td>
-   <td style="text-align:left;"> 1 </td>
-   <td style="text-align:left;">  </td>
-   <td style="text-align:left;"> Time interval between save events </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> .saveSpinup </td>
-   <td style="text-align:left;"> logical </td>
-   <td style="text-align:left;"> TRUE </td>
-   <td style="text-align:left;">  </td>
-   <td style="text-align:left;"> Save spinup results </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> .saveAll </td>
-   <td style="text-align:left;"> logical </td>
-   <td style="text-align:left;"> FALSE </td>
-   <td style="text-align:left;">  </td>
-   <td style="text-align:left;"> Save all available data </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> .plots </td>
-   <td style="text-align:left;"> character </td>
-   <td style="text-align:left;"> png </td>
-   <td style="text-align:left;">  </td>
-   <td style="text-align:left;"> Used by the Plots function to set plot types </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> .useCache </td>
-   <td style="text-align:left;"> logical </td>
-   <td style="text-align:left;"> FALSE </td>
-   <td style="text-align:left;">  </td>
-   <td style="text-align:left;"> Cache module events. Must not include "init": a cached init would skip selecting the Python environment and resetting the output database. </td>
-  </tr>
-</tbody>
-</table>
+| Name              | Class      | Description                                                  | Source          |
+|-----------------|-----------------|-----------------------|-----------------|
+| standDT | Data table | Table of stand attributes. Stands can have 1 or more cohorts | CBM_dataPrep |
+| cohortDT | Data table | Table of cohort attributes | CBM_dataPrep |
+| masterRaster      | SpatRaster | Raster of study area | User provided, for SK: [Google Drive](https://drive.google.com/file/d/1zUyFH8k6Ef4c_GiWMInKbwAl6m6gvLJW)                                                             |
+| gcMeta | Data table | Growth curve metadata | CBM_dataPrep |
+| growth_increments | Data table | growth increment matrix | CBM_vol2biomass |
+| disturbanceEvents | Data table | Table with disturbance events for each simulation year | CBM_dataPrep |
+| disturbanceMeta | Data table | Table defining disturbance event types | CBM_dataPrep_SK |
+| pooldef           | Character  | Vector of pools                                              | CBM_defaults    |
+| spinupSQL         | Data table | Parameters for CBM_core spinup event                         | CBM_defaults    |
 
 ## Module functioning
 
@@ -347,38 +168,16 @@ In our example, we specify in the [`globalSK.R`](https://github.com/PredictiveEc
 Note that [CBM](https://predictiveecology.github.io/spadesCBM/lexicon.html#cbm-cfs3-vs-spadescbm), like CBM-CFS3, does not simulate photosynthesis or autotrophic respiration. Therefore, [NPP](https://predictiveecology.github.io/spadesCBM/lexicon.html#net-primary-productivity-npp) is calculated as the sum of net growth (i.e., growth that results in positive increment) and growth that replaces material lost to biomass turnover during the year. In young, actively growing stands, a large proportion of [NPP](https://predictiveecology.github.io/spadesCBM/lexicon.html#net-primary-productivity-npp) results in positive growth increment while in older, mature stands, a larger proportion of [NPP](https://predictiveecology.github.io/spadesCBM/lexicon.html#net-primary-productivity-npp) is allocated to replacement of material lost to turnover. 
 
 
-<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
-<caption>List of module output objects and their description.</caption>
- <thead>
-  <tr>
-   <th style="text-align:left;"> Name </th>
-   <th style="text-align:left;"> Class </th>
-   <th style="text-align:left;"> Description </th>
-  </tr>
- </thead>
-<tbody>
-  <tr>
-   <td style="text-align:left;"> emissionsProducts </td>
-   <td style="text-align:left;"> data.table </td>
-   <td style="text-align:left;"> Emissions and product totals for each simulation year. Choose which columns to return with the 'emissionsProductsCols' parameter. </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> spadesCBMdb </td>
-   <td style="text-align:left;"> character </td>
-   <td style="text-align:left;"> Path to SpaDES CBM database directory containing simulation data </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> cbm_vars </td>
-   <td style="text-align:left;"> list </td>
-   <td style="text-align:left;"> List of 5 data tables defining active cohorts in the current year: key, parameters, pools, flux, and state. This is created initially during the spinup and updated each year. </td>
-  </tr>
-</tbody>
-</table>
+| Name              | Class      | Description                                                     |
+|------------------|------------------|-------------------------------------|
+| cbm_vars          | List       | List of 4 data tables: parameters, pools, flux, and state       |
+| spadesCBMdb       | character  | Path to SpaDES CBM database directory containing simulation data |
+| emissionsProducts | matrix     | Total emissions and products for study area per simulation year |
 
 ## Links to other modules
 
 - [CBM_defaults](https://github.com/PredictiveEcology/CBM_defaults)
 - [CBM_dataPrep](https://github.com/PredictiveEcology/CBM_dataPrep)
-- [CBM_dataPrep_SK](https://github.com/PredictiveEcology/CBM_dataPrep_SK)
+- [CBM_dataPrep_SK](https://github.com/PredictiveEcology/CBM_dataPrep_SK.git)
 - [CBM_vol2biomass](https://github.com/PredictiveEcology/CBM_vol2biomass)
 
