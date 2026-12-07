@@ -1,7 +1,7 @@
 ---
 title: "CBM_core"
 subtitle: "v.1.0.0.9001"
-date: "Last updated: 2026-12-03"
+date: "Last updated: 2026-12-07"
 output:
   html_document:
     keep_md: yes
@@ -18,8 +18,8 @@ This documentation is a work in progress. Potential discrepancies and omissions 
 ### Authors
 
 - Céline Boisvenue <celine.boisvenue@nrcan-rncan.gc.ca> [aut, cre]
+- Susan Murray <murray.e.susan@gmail.com> [aut]
 - Camille Giuliano <camsgiu@gmail.com> [ctb]
-- Susan Murray <murray.e.susan@gmail.com> [ctb]
 
 ## Overview
 
