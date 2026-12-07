@@ -9,8 +9,7 @@ on:
 
 jobs:
   testthat-module:
-    #uses: PredictiveEcology/actions/.github/workflows/testthat-module.yaml@main
-    uses: suz-estella/PredictiveEcology-actions/.github/workflows/testthat-module.yaml@suz-updates
+    uses: PredictiveEcology/actions/.github/workflows/testthat-module.yaml@main
     with:
       module: CBM_core
       extra-config: >-
@@ -18,7 +17,9 @@ jobs:
         {"config":{"os":"windows-latest","r":"release"}},
         {"config":{"os":"macOS-latest",  "r":"release"}}
         ]
-      extra-packages: PredictiveEcology/SpaDES.project@development googledrive
+      extra-packages: |
+        PredictiveEcology/SpaDES.project@development
+        googledrive
       coverage: false
     secrets:
       GOOGLEDRIVE_AUTH: ${{ secrets.GOOGLE_AUTH }}
