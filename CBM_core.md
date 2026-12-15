@@ -230,7 +230,8 @@ In [CBM_core](https://github.com/PredictiveEcology/CBM_core.git), the approach d
 In *SpaDES-speak*, this module has six events (`init`, `spinup`, `annual_preprocessing`, `annual_carbonDynamics`, `save`, and `plot`). Only in two of these events do carbon transactions occur: `spinup` and `annual_carbonDynamics`. The other events are tools to enable these transactions. All events are scheduled only once except for the two annual events which schedule themselves until the end of the simulation horizon.
 
 #### `init`
-In this short event, the Python virtual environment is set up. If a suitable version of python is not available, it will be installed using the `reticulate` package. 
+
+This event sets the output path of the `spadesCBMdb` outputs directory. It then creates and initializes the Python virtual environment required to run the [CBM-EXN](https://github.com/cat-cfs/libcbm_py/tree/main/libcbm/model/cbm_exn) model. If a suitable version of python is not available, it will be installed using the `reticulate` package. 
 
 #### `spinup`
 The main goal of this event is to initialize the landscape by performing the [spinup function](https://predictiveecology.github.io/spadesCBM/#the-spinup-function).
