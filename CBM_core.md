@@ -348,9 +348,11 @@ There are 468 unique disturbance matrices identified in the defaults. Since root
 
 There are a series of helper functions in [CBMutils](https://github.com/PredictiveEcology/CBMutils.git) to help users explore and navigate disturbance matrices:
 
-- [spuDist()](https://github.com/PredictiveEcology/CBMutils/blob/999be36d3e1cccbd3a2156f671b3ed680e5cf8c8/R/CBM-CFS3_DB-ListDisturbances.R#L271) for extracting the disturbances in a specific spatial unit,
-- [simDist()](https://github.com/PredictiveEcology/CBMutils/blob/999be36d3e1cccbd3a2156f671b3ed680e5cf8c8/R/CBM-CFS3_DB-ListDisturbances.R#L449) which lists the disturbances used in a simulation, and
-- [seeDist()](https://github.com/PredictiveEcology/CBMutils/blob/999be36d3e1cccbd3a2156f671b3ed680e5cf8c8/R/CBM-CFS3_DB-ListDisturbances.R#L384) which pulls out the proportions from source to sink pools.
+- `spuDistList`: List the disturbances possible in spatial units.
+- `spuHistDist`: Identifies the stand-replacing wildfire disturbance in each spatial unit.
+- `spuDistMatch`: Match disturbance names with CBM-CFS3 spatial unit disturbances.
+- `seeDist`: Retrieve disturbance source pools, sink pools, and the proportions transferred.
+- `simDist`: Retrieve disturbance source pools, sink pools, and the proportions transferred for a `simList`.
 
 ## Outputs
 
