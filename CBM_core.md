@@ -1,7 +1,7 @@
 ---
 title: "CBM_core"
 subtitle: "v.1.0.0.9001"
-date: "Last updated: 2026-12-08"
+date: "Last updated: 2026-12-15"
 output:
   html_document:
     keep_md: yes
@@ -337,6 +337,19 @@ $CoarseRoots_{sw} = T_{sw} * (1-P_{fine})$
 
 On-going work to improve [CBM](https://predictiveecology.github.io/spadesCBM/lexicon.html#cbm-cfs3-vs-spadescbm) is targeting all [DOM](https://predictiveecology.github.io/spadesCBM/lexicon.html#dead-organic-matter) related parameters.  @hararuk2017 used data assimilation methods which brought improvements to the turnover rates to the `FineRoots` pool, but no change to the `CoarseRoots` pool. The allocation of carbon between above ground biomass (`Merch`, `Foliage`, and `Other`) to the roots (`FineRoots`, `CoarseRoots`) implemented in [CBM](https://predictiveecology.github.io/spadesCBM/lexicon.html#cbm-cfs3-vs-spadescbm) dates from the model development (@kurz2009, @li2003). Other methods for estimating below ground biomass from above ground have been implement to estimate carbon elsewhere (example @harris2021), and a user would be justified in wanting to explore the effects of changing these parameters (@błońska2022). In this R-based environment implementation and improvement of [CBM](https://predictiveecology.github.io/spadesCBM/lexicon.html#cbm-cfs3-vs-spadescbm), a user is free to change any of the parameters provided to the `cbm_exn_spinup()` and `cbm_exn_step()` Python functions.
 
+### Disturbances
+
+There are 468 unique disturbance matrices identified in the defaults. Since root parameters and snag carbon transfer rates have hardwood and softwood specific rates, each disturbance has a hardwood and a softwood instance, which means we have 234 unique disturbances across Canada as defaults in this modelling system, one for hardwood and one for softwood. A user could add or modify the proportions transferred between pools to represent a disturbance. 
+
+*Figure 1: Proportional carbon transfers between pools during a fire in Saskatchewan*
+
+![](https://raw.githubusercontent.com/PredictiveEcology/spadesCBM/main/manual/images/WildfireAlluvial.png){fig-align="center" width="600"}
+
+There are a series of helper functions in [CBMutils](https://github.com/PredictiveEcology/CBMutils.git) to help users explore and navigate disturbance matrices:
+
+- [spuDist()](https://github.com/PredictiveEcology/CBMutils/blob/999be36d3e1cccbd3a2156f671b3ed680e5cf8c8/R/CBM-CFS3_DB-ListDisturbances.R#L271) for extracting the disturbances in a specific spatial unit,
+- [simDist()](https://github.com/PredictiveEcology/CBMutils/blob/999be36d3e1cccbd3a2156f671b3ed680e5cf8c8/R/CBM-CFS3_DB-ListDisturbances.R#L449) which lists the disturbances used in a simulation, and
+- [seeDist()](https://github.com/PredictiveEcology/CBMutils/blob/999be36d3e1cccbd3a2156f671b3ed680e5cf8c8/R/CBM-CFS3_DB-ListDisturbances.R#L384) which pulls out the proportions from source to sink pools.
 
 ## Outputs
 
