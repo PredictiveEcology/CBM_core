@@ -27,7 +27,7 @@ This documentation is a work in progress. Potential discrepancies and omissions 
 
 [CBM-EXN](https://github.com/cat-cfs/libcbm_py/tree/main/libcbm/model/cbm_exn) is a CBM-CFS3 equivalent model driven by external net C increments rather than merchantable volume growth curves. The [libcbmr R package](https://github.com/PredictiveEcology/libcbmr) provides an R interface to the Python implemented CBM-EXN model in [libcbm](https://github.com/cat-cfs/libcbm_py/tree/main).
 
-CBM_core cannot run on its own and it needs parameters from [CBM_defaults](https://github.com/PredictiveEcology/CBM_defaults.git), [CBM_dataPrep_SK](https://github.com/PredictiveEcology/CBM_dataPrep_SK.git), [CBM_dataPrep](https://github.com/PredictiveEcology/CBM_dataPrep.git), and [CBM_vol2biomass](https://github.com/PredictiveEcology/CBM_vol2biomass.git) (as per the provided example for managed forests of Saskatchewan) or the equivalent information from the user. In *SpaDES-speak*, this module has six events (`Init`, `spinup`, `annual_preprocessing`, `annual_carbonDynamics`, `save`, and `plot`). Only in two of these events do carbon transactions occur: `spinup` and `annual_carbonDynamics`. The other events are tools to enable these transactions. All events are scheduled only once except for the two annual events which schedule themselves until the end of the simulation horizon.
+[CBM_core](https://github.com/PredictiveEcology/CBM_core.git) can be run with user supplied inputs or with customized parameters from [CBM_defaults](https://github.com/PredictiveEcology/CBM_defaults.git) and inputs prepared by other modules such as [CBM_vol2biomass](https://github.com/PredictiveEcology/CBM_vol2biomass.git), [CBM_dataPrep](https://github.com/PredictiveEcology/CBM_dataPrep.git), and [CBM_dataPrep_SK](https://github.com/PredictiveEcology/CBM_dataPrep_SK.git) (as per the provided example for managed forests of Saskatchewan).
 
 ## Background
 
@@ -36,7 +36,7 @@ In [CBM_core](https://github.com/PredictiveEcology/CBM_core.git), the approach d
 
 ## Inputs
 
-<table class="table" style="margin-left: auto; margin-right: auto;">
+<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
 <caption>List of module input objects and their description.</caption>
  <thead>
   <tr>
@@ -124,7 +124,7 @@ In [CBM_core](https://github.com/PredictiveEcology/CBM_core.git), the approach d
 
 ### Parameters
 
-<table class="table" style="margin-left: auto; margin-right: auto;">
+<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
 <caption>List of module parameters and their description.</caption>
  <thead>
   <tr>
@@ -226,7 +226,8 @@ In [CBM_core](https://github.com/PredictiveEcology/CBM_core.git), the approach d
 ## Module functioning
 
 ### Events
-There are 6 main events in CBM_core. Each are run once, except for the `annual_X` events, which are repeated for each simulation year. 
+
+In *SpaDES-speak*, this module has six events (`Init`, `spinup`, `annual_preprocessing`, `annual_carbonDynamics`, `save`, and `plot`). Only in two of these events do carbon transactions occur: `spinup` and `annual_carbonDynamics`. The other events are tools to enable these transactions. All events are scheduled only once except for the two annual events which schedule themselves until the end of the simulation horizon.
 
 #### `Init`
 In this short event, the Python virtual environment is set up. If a suitable version of python is not available, it will be installed using the `reticulate` package. 
@@ -360,7 +361,7 @@ In our example, we specify in the [`globalSK.R`](https://github.com/PredictiveEc
 Note that [CBM](https://predictiveecology.github.io/spadesCBM/lexicon.html#cbm-cfs3-vs-spadescbm), like CBM-CFS3, does not simulate photosynthesis or autotrophic respiration. Therefore, [NPP](https://predictiveecology.github.io/spadesCBM/lexicon.html#net-primary-productivity-npp) is calculated as the sum of net growth (i.e., growth that results in positive increment) and growth that replaces material lost to biomass turnover during the year. In young, actively growing stands, a large proportion of [NPP](https://predictiveecology.github.io/spadesCBM/lexicon.html#net-primary-productivity-npp) results in positive growth increment while in older, mature stands, a larger proportion of [NPP](https://predictiveecology.github.io/spadesCBM/lexicon.html#net-primary-productivity-npp) is allocated to replacement of material lost to turnover. 
 
 
-<table class="table" style="margin-left: auto; margin-right: auto;">
+<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
 <caption>List of module output objects and their description.</caption>
  <thead>
   <tr>
