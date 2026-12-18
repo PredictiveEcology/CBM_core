@@ -27,7 +27,7 @@ This documentation is a work in progress. Potential discrepancies and omissions 
 
 [CBM-EXN](https://github.com/cat-cfs/libcbm_py/tree/main/libcbm/model/cbm_exn) is a CBM-CFS3 equivalent model driven by external net C increments rather than merchantable volume growth curves. The [libcbmr R package](https://github.com/PredictiveEcology/libcbmr) provides an R interface to the Python implemented CBM-EXN model in [libcbm](https://github.com/cat-cfs/libcbm_py/tree/main).
 
-CBM_core cannot run on its own and it needs parameters from [CBM_defaults](https://github.com/PredictiveEcology/CBM_defaults.git), [CBM_dataPrep_SK](https://github.com/PredictiveEcology/CBM_dataPrep_SK.git), [CBM_dataPrep](https://github.com/PredictiveEcology/CBM_dataPrep.git), and [CBM_vol2biomass](https://github.com/PredictiveEcology/CBM_vol2biomass.git) (as per the provided example for managed forests of Saskatchewan) or the equivalent information from the user. In *SpaDES-speak*, this module has six events (`Init`, `spinup`, `annual_preprocessing`, `annual_carbonDynamics`, `save`, and `plot`). Only in two of these events do carbon transactions occur: `spinup` and `annual_carbonDynamics`. The other events are tools to enable these transactions. All events are scheduled only once except for the two annual events which schedule themselves until the end of the simulation horizon.
+[CBM_core](https://github.com/PredictiveEcology/CBM_core.git) can be run with user supplied inputs and the default parameters or with customized parameters from [CBM_defaults](https://github.com/PredictiveEcology/CBM_defaults.git) and inputs prepared by other modules such as [CBM_vol2biomass](https://github.com/PredictiveEcology/CBM_vol2biomass.git), [CBM_dataPrep](https://github.com/PredictiveEcology/CBM_dataPrep.git), and [CBM_dataPrep_SK](https://github.com/PredictiveEcology/CBM_dataPrep_SK.git) (as per the provided example for managed forests of Saskatchewan).
 
 ## Background
 
@@ -228,10 +228,12 @@ In [CBM_core](https://github.com/PredictiveEcology/CBM_core.git), the approach d
 ## Module functioning
 
 ### Events
-There are 6 main events in CBM_core. Each are run once, except for the `annual_X` events, which are repeated for each simulation year. 
 
-#### `Init`
-In this short event, the Python virtual environment is set up. If a suitable version of python is not available, it will be installed using the `reticulate` package. 
+In *SpaDES-speak*, this module has six events (`init`, `spinup`, `annual_preprocessing`, `annual_carbonDynamics`, `save`, and `plot`). Only in two of these events do carbon transactions occur: `spinup` and `annual_carbonDynamics`. The other events are tools to enable these transactions. All events are scheduled only once except for the two annual events which schedule themselves until the end of the simulation horizon.
+
+#### `init`
+
+This event sets the output path of the `spadesCBMdb` outputs directory. It then creates and initializes the Python virtual environment required to run the [CBM-EXN](https://github.com/cat-cfs/libcbm_py/tree/main/libcbm/model/cbm_exn) model. If a suitable version of python is not available, it will be installed using the `reticulate` package. 
 
 #### `spinup`
 The main goal of this event is to initialize the landscape by performing the [spinup function](https://predictiveecology.github.io/spadesCBM/#the-spinup-function).
@@ -247,11 +249,10 @@ This event serves to run 2 smaller events: `annual_prepDisturbances` and `annual
 This event is where all the carbon transfers are applied for each simulation year. Disturbances are matched to the correct records, and the transfers listed [here](https://predictiveecology.github.io/spadesCBM/index.html#order-of-operations) are applied. Details on transfer rates are found in the [following section, below](https://predictiveecology.github.io/spadesCBM/cbm_core.html#carbon-transfers). While undisturbed cohorts will continue to grow by one time step according to their associated growth curve, disturbed cohorts will only begin growing again after a delay period. This delay is dictated by the `default_delay_regen` parameter of the [CBM_core](https://github.com/PredictiveEcology/CBM_core.git) module, and can be changed by the user. Only growth-related carbon transfers are affected by this delay. By default it is set to 0 years. 
 
 #### `save`
-This event is where outputs are saved. In the case of our example in Saskatchewan, we save outputs to `.qs` files to our [`spadesCBMdb`](https://predictiveecology.github.io/spadesCBM/lexicon.html#spadesCBMdb) object for each simulation year. By default, 3 tables are saved, a `key` table, a `pools` table, and a `flux` table. Other tables with simulation parameters can be saved by changing the `.saveAll` parameter to `TRUE` in the module. If output paths are kept at default, these output files will be found here: `~/GitHub/spadesCBM/outputs`. 
+This event is where simulation results are saved to the [`spadesCBMdb`](https://predictiveecology.github.io/spadesCBM/lexicon.html#spadesCBMdb) outputs directory each simulation year.
 
 #### `plot`
-This final event is where all plotting occurs. Plots will be saved as `.png` files in the project's outputs folder. Similar to in `accumulateResults`, if paths are kept at default when running our example global script, these outputs will be found here: 
-`~/GitHub/spadesCBM/outputs`. You can also view examples of these plots [here](https://predictiveecology.github.io/spadesCBM/example-spadescbm-in-saskatchewan.html#viewing-results).
+This final event is where all plotting occurs. Plots will be saved as `.png` files in the project's outputs folder. You can also view examples of these plots [here](https://predictiveecology.github.io/spadesCBM/example-spadescbm-in-saskatchewan.html#viewing-results).
 
 ### Stands and Cohort Groups
 
@@ -347,15 +348,15 @@ There are 468 unique disturbance matrices identified in the defaults. Since root
 
 There are a series of helper functions in [CBMutils](https://github.com/PredictiveEcology/CBMutils.git) to help users explore and navigate disturbance matrices:
 
-- [spuDist()](https://github.com/PredictiveEcology/CBMutils/blob/999be36d3e1cccbd3a2156f671b3ed680e5cf8c8/R/CBM-CFS3_DB-ListDisturbances.R#L271) for extracting the disturbances in a specific spatial unit,
-- [simDist()](https://github.com/PredictiveEcology/CBMutils/blob/999be36d3e1cccbd3a2156f671b3ed680e5cf8c8/R/CBM-CFS3_DB-ListDisturbances.R#L449) which lists the disturbances used in a simulation, and
-- [seeDist()](https://github.com/PredictiveEcology/CBMutils/blob/999be36d3e1cccbd3a2156f671b3ed680e5cf8c8/R/CBM-CFS3_DB-ListDisturbances.R#L384) which pulls out the proportions from source to sink pools.
+- `spuDistList`: List the disturbances possible in spatial units.
+- `spuHistDist`: Identifies the stand-replacing wildfire disturbance in each spatial unit.
+- `spuDistMatch`: Match disturbance names with CBM-CFS3 spatial unit disturbances.
+- `seeDist`: Retrieve disturbance source pools, sink pools, and the proportions transferred.
+- `simDist`: Retrieve disturbance source pools, sink pools, and the proportions transferred for a `simList`.
 
 ## Outputs
 
-[CBM_core](https://github.com/PredictiveEcology/CBM_core.git) provides outputs as prescribed in the global script, the script that controls simulations. We make use of the function [SpaDES.project::setupProject](https://spades-project.predictiveecology.org/articles/i-getting-started.html#understanding-spades-projects-main-function-setupproject). While it is possible to develop a [SpaDES]() project using different methods more familiar to the user, the [SpaDES.project](https://spades-project.predictiveecology.org/) package streamlines this process, facilitating a clean, reproducible and reusable project setup for any project. 
-
-In our example, we specify in the [`globalSK.R`](https://github.com/PredictiveEcology/spadesCBM/blob/main/globalSK.R) script we used default saving options, which saves output tables to [`spadesCBMdb`](https://predictiveecology.github.io/spadesCBM/lexicon.html#spadesCBMdb) every simulation year. However, a user can change the frequency at which these are saved at, or decide to save all output tables instead of the default using the `.saveInterval` and `.saveAll` parameters respectively. A user can also choose to save their `spinup` results (off by default) by switching the `.saveSpinup` parameter to `TRUE`. A user can also choose the outputs they would like to see from all objects in the [simList](https://predictiveecology.github.io/spadesCBM/lexicon.html#simlist). For example, a user my have interest in the quantity (in tonnes of carbon) of forest products and emissions existing the system. Our [simList](https://predictiveecology.github.io/spadesCBM/lexicon.html#simlist) is named `simMngedSKtestArea` (line 61 of our global script [`globalSK.R`](https://github.com/PredictiveEcology/spadesCBM/blob/main/globalSK.R)), so the object of interest would be `simMngedSKtestArea$emissionsProducts`.
+By default, the `key` (cohort group key), `pools`, and `flux` simulation results of the `cbm_vars` object are saved to the [`spadesCBMdb`](https://predictiveecology.github.io/spadesCBM/lexicon.html#spadesCBMdb) outputs directory every simulation year. However, the `.saveAll` parameter can be used to decide if the cohort `state` and `parameters` data are included in the results. A user can control what simulation result years are saved using the `saveInitial` and `saveInterval` parameters.  The `.saveSpinup` parameter dictates whether the carbon pools data initialized in the spinup is included in the results.
 
 Note that [CBM](https://predictiveecology.github.io/spadesCBM/lexicon.html#cbm-cfs3-vs-spadescbm), like CBM-CFS3, does not simulate photosynthesis or autotrophic respiration. Therefore, [NPP](https://predictiveecology.github.io/spadesCBM/lexicon.html#net-primary-productivity-npp) is calculated as the sum of net growth (i.e., growth that results in positive increment) and growth that replaces material lost to biomass turnover during the year. In young, actively growing stands, a large proportion of [NPP](https://predictiveecology.github.io/spadesCBM/lexicon.html#net-primary-productivity-npp) results in positive growth increment while in older, mature stands, a larger proportion of [NPP](https://predictiveecology.github.io/spadesCBM/lexicon.html#net-primary-productivity-npp) is allocated to replacement of material lost to turnover. 
 
