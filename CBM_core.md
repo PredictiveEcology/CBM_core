@@ -1,7 +1,7 @@
 ---
 title: "CBM_core"
 subtitle: "v.1.0.0.9001"
-date: "Last updated: 2026-12-08"
+date: "Last updated: 2026-12-15"
 output:
   html_document:
     keep_md: yes
@@ -36,7 +36,9 @@ In [CBM_core](https://github.com/PredictiveEcology/CBM_core.git), the approach d
 
 ## Inputs
 
-<table class="table" style="margin-left: auto; margin-right: auto;">
+[CBM_core](https://github.com/PredictiveEcology/CBM_core.git) does not include any spatial data manipulations. All inputs must be processed externally, for example with the [CBM_dataPrep](https://github.com/PredictiveEcology/CBM_dataPrep.git) module.
+
+<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
 <caption>List of module input objects and their description.</caption>
  <thead>
   <tr>
@@ -124,7 +126,7 @@ In [CBM_core](https://github.com/PredictiveEcology/CBM_core.git), the approach d
 
 ### Parameters
 
-<table class="table" style="margin-left: auto; margin-right: auto;">
+<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
 <caption>List of module parameters and their description.</caption>
  <thead>
   <tr>
@@ -259,11 +261,7 @@ The object `standDT` is a large table with a row corresponding to every pixel in
 
 ### Carbon Transfers
 
-Default parameters for simulations are available mainly from [default `.csv` files](https://github.com/cat-cfs/libcbm_py/tree/main/libcbm/resources/cbm_exn) with a few pieces of information such as `mean_annual_temperature` used in decay rates calculations, `return_interval`, `min_rotations` and `max_rotations` used in the `spinup` or initialization process available in an [SQLite database](https://github.com/cat-cfs/libcbm_py/tree/main/libcbm/resources/cbm_defaults_db).  There are 18 internal carbon pools in [spadesCBM](https://github.com/PredictiveEcology/spadesCBM.git) (see Table 1 in Overview), and two pools that take carbon out of the system, one for the atmosphere and one for harvested wood exiting the system. Disturbances are the first carbon transfer to be applied to each record. Half the annual increment is then added (transfer from the atmosphere to the three above ground biomass pools - `Merch`, `Foliage`, and `Other`). Disturbance inputs are processed externally to [CBM_core](https://github.com/PredictiveEcology/CBM_core.git). In our example disturbances are processed in [CBM_dataPrep_SK](https://github.com/PredictiveEcology/CBM_dataPrep_SK.git), leaving [CBM_core](https://github.com/PredictiveEcology/CBM_core.git) free of spatial data manipulations. Disturbance matrices specify the proportion of carbon in each pool to be transferred to other pools or to be taken out of the system (via forest products (pool named `Products`) or back to the atmosphere). Figure 1 gives an example of transfers during a fire in Saskatchewan. 
-
-*Figure 1: Proportional carbon transfers between pools during a fire in Saskatchewan*
-
-![](https://raw.githubusercontent.com/PredictiveEcology/spadesCBM/main/manual/images/WildfireAlluvial.png){fig-align="center" width="600"}
+Default parameters for simulations are available mainly from [default `.csv` files](https://github.com/cat-cfs/libcbm_py/tree/main/libcbm/resources/cbm_exn) with a few pieces of information such as `mean_annual_temperature` used in decay rates calculations, `return_interval`, `min_rotations` and `max_rotations` used in the `spinup` or initialization process available in an [SQLite database](https://github.com/cat-cfs/libcbm_py/tree/main/libcbm/resources/cbm_defaults_db).  There are 18 internal carbon pools in [spadesCBM](https://github.com/PredictiveEcology/spadesCBM.git) (see Table 1 in Overview), and two pools that take carbon out of the system, one for the atmosphere and one for harvested wood exiting the system. Disturbances are the first carbon transfer to be applied to each record. Half the annual increment is then added (transfer from the atmosphere to the three above ground biomass pools - `Merch`, `Foliage`, and `Other`).
 
 The amount of carbon transferred from the atmosphere to the above ground biomass pools is determined from the growth curves, which were translated from $m^3/ha$ to carbon increments in [CBM_vol2biomass](https://github.com/PredictiveEcology/CBM_vol2biomass.git) and provided to [CBM_core](https://github.com/PredictiveEcology/CBM_core.git) in carbon increments (in tonnes of carbon/ha). In our example the object `simMngedSK$growth_increments` has the increments used for the simulation. Dead Organic Matter ([DOM](https://predictiveecology.github.io/spadesCBM/lexicon.html#dead-organic-matter)) turnover happens next and transfers carbon from the pools representing snags (`StemSnags` and `BranchSnags`), to the `MediumSoil`, and `AboveGroundFastSoil` pools. Biomass turnover follows with transfers from the `Merch`, `Foliage`, `Other`, `FineRoots` and `CoarseRoots`, to the pools representing the snags (`StemSnags` and `BranchSnags`), `AboveGroundVeryFastSoil`,	`BelowGroundFastSoil`, `AboveGroundVeryFastSoil` and `BelowGroundVeryFastSoil` pools. Carbon is never lost in the system, but increments are at times negative.  To accommodate negative increment values, a carbon transfer labelled `overmature_decline`, moves carbon between the `Merch`, `Other`, `Foliage`, `CoarseRoots` and `FineRoots` to pools representing stem and branch snags, and the `AboveGroundFastSoil`, `AboveGroundVeryFastSoil`, `BelowGroundFastSoil`, and `BelowGroundVeryFastSoil` pools. The transfers are portioned in the same way as the annual turnover and the amount is equal to the loss of each individual biomass pool according to the negative increment. Following the `overmature_decline` transfers, the second half of the growth is added to the three above ground biomass pools - `Merch`, `Foliage`, and `Other`. Next, the transfers due to decay are performed. Applied decay rates ($a_k$) are calculated for each DOM pool($_k$) as per **Equation 1** (see @kurz2009). 
 
@@ -337,6 +335,21 @@ $CoarseRoots_{sw} = T_{sw} * (1-P_{fine})$
 
 On-going work to improve [CBM](https://predictiveecology.github.io/spadesCBM/lexicon.html#cbm-cfs3-vs-spadescbm) is targeting all [DOM](https://predictiveecology.github.io/spadesCBM/lexicon.html#dead-organic-matter) related parameters.  @hararuk2017 used data assimilation methods which brought improvements to the turnover rates to the `FineRoots` pool, but no change to the `CoarseRoots` pool. The allocation of carbon between above ground biomass (`Merch`, `Foliage`, and `Other`) to the roots (`FineRoots`, `CoarseRoots`) implemented in [CBM](https://predictiveecology.github.io/spadesCBM/lexicon.html#cbm-cfs3-vs-spadescbm) dates from the model development (@kurz2009, @li2003). Other methods for estimating below ground biomass from above ground have been implement to estimate carbon elsewhere (example @harris2021), and a user would be justified in wanting to explore the effects of changing these parameters (@błońska2022). In this R-based environment implementation and improvement of [CBM](https://predictiveecology.github.io/spadesCBM/lexicon.html#cbm-cfs3-vs-spadescbm), a user is free to change any of the parameters provided to the `cbm_exn_spinup()` and `cbm_exn_step()` Python functions.
 
+#### Disturbances
+
+Disturbance matrices specify the proportion of carbon in each pool to be transferred to other pools or to be taken out of the system (via forest products (pool named `Products`) or back to the atmosphere). *Figure 1* gives an example of transfers during a fire in Saskatchewan. 
+
+*Figure 1: Proportional carbon transfers between pools during a fire in Saskatchewan*
+
+![](https://raw.githubusercontent.com/PredictiveEcology/spadesCBM/main/manual/images/WildfireAlluvial.png){fig-align="center" width="600"}
+
+There are 468 unique disturbance matrices identified in the defaults. Since root parameters and snag carbon transfer rates have hardwood and softwood specific rates, each disturbance has a hardwood and a softwood instance, which means we have 234 unique disturbances across Canada as defaults in this modelling system, one for hardwood and one for softwood. A user could add or modify the proportions transferred between pools to represent a disturbance. 
+
+There are a series of helper functions in [CBMutils](https://github.com/PredictiveEcology/CBMutils.git) to help users explore and navigate disturbance matrices:
+
+- [spuDist()](https://github.com/PredictiveEcology/CBMutils/blob/999be36d3e1cccbd3a2156f671b3ed680e5cf8c8/R/CBM-CFS3_DB-ListDisturbances.R#L271) for extracting the disturbances in a specific spatial unit,
+- [simDist()](https://github.com/PredictiveEcology/CBMutils/blob/999be36d3e1cccbd3a2156f671b3ed680e5cf8c8/R/CBM-CFS3_DB-ListDisturbances.R#L449) which lists the disturbances used in a simulation, and
+- [seeDist()](https://github.com/PredictiveEcology/CBMutils/blob/999be36d3e1cccbd3a2156f671b3ed680e5cf8c8/R/CBM-CFS3_DB-ListDisturbances.R#L384) which pulls out the proportions from source to sink pools.
 
 ## Outputs
 
@@ -347,7 +360,7 @@ In our example, we specify in the [`globalSK.R`](https://github.com/PredictiveEc
 Note that [CBM](https://predictiveecology.github.io/spadesCBM/lexicon.html#cbm-cfs3-vs-spadescbm), like CBM-CFS3, does not simulate photosynthesis or autotrophic respiration. Therefore, [NPP](https://predictiveecology.github.io/spadesCBM/lexicon.html#net-primary-productivity-npp) is calculated as the sum of net growth (i.e., growth that results in positive increment) and growth that replaces material lost to biomass turnover during the year. In young, actively growing stands, a large proportion of [NPP](https://predictiveecology.github.io/spadesCBM/lexicon.html#net-primary-productivity-npp) results in positive growth increment while in older, mature stands, a larger proportion of [NPP](https://predictiveecology.github.io/spadesCBM/lexicon.html#net-primary-productivity-npp) is allocated to replacement of material lost to turnover. 
 
 
-<table class="table" style="margin-left: auto; margin-right: auto;">
+<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
 <caption>List of module output objects and their description.</caption>
  <thead>
   <tr>
