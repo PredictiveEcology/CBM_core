@@ -1,7 +1,7 @@
 ---
 title: "CBM_core"
 subtitle: "v.1.0.0.9001"
-date: "Last updated: 2026-12-15"
+date: "Last updated: 2026-12-18"
 output:
   html_document:
     keep_md: yes
@@ -38,7 +38,7 @@ In [CBM_core](https://github.com/PredictiveEcology/CBM_core.git), the approach d
 
 [CBM_core](https://github.com/PredictiveEcology/CBM_core.git) does not include any spatial data manipulations. All inputs must be processed externally, for example with the [CBM_dataPrep](https://github.com/PredictiveEcology/CBM_dataPrep.git) module.
 
-<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
+<table class="table" style="margin-left: auto; margin-right: auto;">
 <caption>List of module input objects and their description.</caption>
  <thead>
   <tr>
@@ -126,7 +126,7 @@ In [CBM_core](https://github.com/PredictiveEcology/CBM_core.git), the approach d
 
 ### Parameters
 
-<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
+<table class="table" style="margin-left: auto; margin-right: auto;">
 <caption>List of module parameters and their description.</caption>
  <thead>
   <tr>
@@ -360,7 +360,7 @@ In our example, we specify in the [`globalSK.R`](https://github.com/PredictiveEc
 Note that [CBM](https://predictiveecology.github.io/spadesCBM/lexicon.html#cbm-cfs3-vs-spadescbm), like CBM-CFS3, does not simulate photosynthesis or autotrophic respiration. Therefore, [NPP](https://predictiveecology.github.io/spadesCBM/lexicon.html#net-primary-productivity-npp) is calculated as the sum of net growth (i.e., growth that results in positive increment) and growth that replaces material lost to biomass turnover during the year. In young, actively growing stands, a large proportion of [NPP](https://predictiveecology.github.io/spadesCBM/lexicon.html#net-primary-productivity-npp) results in positive growth increment while in older, mature stands, a larger proportion of [NPP](https://predictiveecology.github.io/spadesCBM/lexicon.html#net-primary-productivity-npp) is allocated to replacement of material lost to turnover. 
 
 
-<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
+<table class="table" style="margin-left: auto; margin-right: auto;">
 <caption>List of module output objects and their description.</caption>
  <thead>
   <tr>
