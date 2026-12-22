@@ -51,7 +51,8 @@ defineModule(sim, list(
     defineParameter(".saveAll",      "logical", FALSE,      NA, NA, "Save all available data"),
     defineParameter(".plots",        "character", "png",    NA, NA, "Used by the Plots function to set plot types"),
     defineParameter(".useCache",     "logical", FALSE,      NA, NA,
-      "Cache module events. Must not include \"init\": a cached init would skip selecting the Python environment and resetting the output database.")
+      "Cache module events. Must not include \"init\": a cached init would skip selecting the Python environment and resetting the output database."),
+    defineParameter(".studyAreaExpectsBuffer", "numeric", 0, 0, NA, "Study area buffer distance required to prevent edge effects")
   ),
   inputObjects = bindrows(
     expectsInput(
