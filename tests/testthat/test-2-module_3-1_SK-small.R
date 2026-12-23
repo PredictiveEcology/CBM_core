@@ -35,8 +35,7 @@ test_that("Module: SK-small", {
       area = prod(terra::res(simInitInput$masterRaster))
     )
 
-    ## In year 1998 pixels 1324-1327 have both a wildfire and "Generic 20% mortality" event;
-    ## wildfire takes priority. `disturbanceEvents[pixelIndex %in% 1324:1327 & year == 1998]`
+    ## In year 1998 wildfire occurs and "Generic 20% mortality" occurs in unforested pixels
     ## In year 1999 disturbances only occur in unforested pixels
     ## No disturbances in year 2000
     ## This leads to just 1 wildfire event in 1998
@@ -104,14 +103,6 @@ test_that("Module: SK-small", {
     expect_equal(unique(simTest$cbm_vars$state[species_name == "Black spruce", sw_hw]), 0)
     expect_equal(unique(simTest$cbm_vars$state[species_name == "Jack pine",    sw_hw]), 0)
     expect_equal(unique(simTest$cbm_vars$state[species_name == "White birch",  sw_hw]), 1)
-
-    # Check disturbance event priority
-    if (disturbances){
-      distPriority <- simTest$cbm_vars$state[row_idx %in% simTest$cbm_vars$key[pixelIndex %in% 1324:1327, row_idx]]
-      expect_equal(distPriority$age,                         3)
-      expect_equal(distPriority$time_since_last_disturbance, 3)
-      expect_equal(distPriority$last_disturbance_type,       1)
-    }
 
     # Check saved data
     if (disturbances){
