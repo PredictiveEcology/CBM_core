@@ -116,8 +116,7 @@ defineModule(sim, list(
       columns = c(
         eventID     = "Event type ID",
         name        = "Disturbance name",
-        description = "Optional. Disturbance description",
-        priority    = "Optional. Priority of event assignment to a pixel if more than one event occurs."
+        description = "Optional. Disturbance description"
       )),
     expectsInput(objectName = "masterRaster", objectClass = "raster",
                  desc = "Optional. Raster template for mapping results"),
@@ -347,7 +346,7 @@ annual_prepDisturbances <- function(sim){
     sim$disturbanceMeta <- data.table::as.data.table(sim$disturbanceMeta)
   }
   distMeta <- unique(sim$disturbanceMeta[, .SD, .SDcols = intersect(
-    c("eventID", "name", "disturbance_type_id", "priority"), names(sim$disturbanceMeta))])
+    c("eventID", "name", "disturbance_type_id"), names(sim$disturbanceMeta))])
 
   # Set disturbance type IDs
   if (!"disturbance_type_id" %in% names(distMeta)){
@@ -359,17 +358,10 @@ annual_prepDisturbances <- function(sim){
   if ("name" %in% names(distMeta)) distMeta[, name := NULL]
 
   distEvents <- data.table::merge.data.table(distEvents, distMeta, by = "eventID", all.x = TRUE)
-
-  # Choose disturbance events by priority
-  if (any(duplicated(distEvents$pixelIndex))){
-
-    if ("priority" %in% names(distEvents)){
-      data.table::setkey(distEvents, pixelIndex, priority)
-
-    }else stop(
-      "Multiple disturbance events found in one or more pixels for year ", time(sim), ". ",
-      "Use the 'disturbanceMeta' \"priority\" field to set event precendence.")
-  }
+  if (any(duplicated(distEvents$pixelIndex))) stop(
+    "pixel(s) have multiple disturbances: ",
+    paste(unique(distEvents$pixelIndex[duplicated(distEvents$pixelIndex)]), collapse = ", ")
+  )
 
   # Save disturbance events
   sim$cbm_vars$key[, disturbance_type_id := distEvents$disturbance_type_id[
