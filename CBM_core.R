@@ -547,12 +547,9 @@ annual_carbonDynamics <- function(sim) {
 
 plot <- function(sim){
 
-  figPath <- file.path(outputPath(sim), "CBM_core_figures")
-
   cPlot <- CBMutils::simPlotEmissionsProducts(sim)
   SpaDES.core::Plots(cPlot,
                      filename = "emissionsProducts",
-                     path = figPath,
                      ggsaveArgs = list(width = 14, height = 5, units = "in", dpi = 300))
   rm(cPlot)
   gc(full = FALSE, verbose = FALSE)
@@ -567,7 +564,6 @@ plot <- function(sim){
     sim, years = c(0[P(sim)$.saveSpinup], saveYears), useCache = FALSE)
   SpaDES.core::Plots(bPlot,
                      filename = "poolProportions",
-                     path = figPath,
                      ggsaveArgs = list(width = 7, height = 5, units = "in", dpi = 300))
   rm(bPlot)
   gc(full = FALSE, verbose = FALSE)
@@ -578,7 +574,6 @@ plot <- function(sim){
       sim, year = year, useCache = FALSE)
     SpaDES.core::Plots(nPlot,
                        filename = paste0("NPP-", year),
-                       path = figPath,
                        ggsaveArgs = list(width = 7, height = 5, units = "in", dpi = 300))
     rm(nPlot)
     gc(full = FALSE, verbose = FALSE)
@@ -590,7 +585,6 @@ plot <- function(sim){
       sim, year = year, useCache = FALSE)
     SpaDES.core::Plots(sPlot,
                        filename = paste0("totalCarbon-", year),
-                       path = figPath,
                        ggsaveArgs = list(width = 7, height = 5, units = "in", dpi = 300))
     rm(sPlot)
     gc(full = FALSE, verbose = FALSE)

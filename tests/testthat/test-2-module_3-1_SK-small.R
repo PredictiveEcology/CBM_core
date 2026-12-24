@@ -135,7 +135,7 @@ test_that("Module: SK-small", {
     }
 
     # Check that plots are created
-    expect_equal(list.files(file.path(outputPath(simTest), "CBM_core_figures")), c(
+    expect_equal(list.files(file.path(SpaDES.core::figurePath(simTest), "CBM_core")), c(
       "emissionsProducts.png",
       "NPP-1998.png", "NPP-2000.png",
       "poolProportions.png",
